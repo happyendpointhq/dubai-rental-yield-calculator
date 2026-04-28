@@ -1,6 +1,6 @@
 # Dubai Rental Yield Calculator
 
-A command-line tool that calculates gross and net rental yields for Dubai properties using live data from the [Bayut API](https://rapidapi.com/happyendpoint/api/bayut14/).
+A command-line tool that calculates gross and net rental yields for Dubai properties using live data from the [Bayut API](https://rapidapi.com/happyendpoint/api/uae-real-estate3/).
 
 Compare yields across areas, property types, and bedroom counts. Export results to CSV for further analysis.
 
@@ -63,7 +63,7 @@ Example with costs:
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/dubai-rental-yield-calculator
+git clone https://github.com/happyendpointhq/dubai-rental-yield-calculator
 cd dubai-rental-yield-calculator
 pip install -r requirements.txt
 ```
@@ -74,7 +74,7 @@ Create a `.env` file:
 RAPIDAPI_KEY=your_key_here
 ```
 
-Get your key at: https://rapidapi.com/happyendpoint/api/bayut14/
+Get your key at: https://rapidapi.com/happyendpoint/api/uae-real-estate3/
 
 ---
 
@@ -169,7 +169,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 HEADERS = {
-    "x-rapidapi-host": "bayut14.p.rapidapi.com",
+    "x-rapidapi-host": "uae-real-estate3.p.rapidapi.com",
     "x-rapidapi-key": os.getenv("RAPIDAPI_KEY")
 }
 
@@ -188,7 +188,7 @@ AREAS = {
 def get_location_id(area_name):
     """Look up location ID by name using autocomplete."""
     r = requests.get(
-        "https://bayut14.p.rapidapi.com/autocomplete",
+        "https://uae-real-estate3.p.rapidapi.com/autocomplete",
         params={"query": area_name, "langs": "en"},
         headers=HEADERS,
         timeout=10
@@ -203,7 +203,7 @@ def get_location_id(area_name):
 def get_prices(purpose, location_id, rooms="1", property_type="apartments"):
     """Fetch prices for a given purpose, location, and bedroom count."""
     r = requests.get(
-        "https://bayut14.p.rapidapi.com/search-property",
+        "https://uae-real-estate3.p.rapidapi.com/search-property",
         params={
             "purpose": purpose,
             "location_ids": location_id,
@@ -362,8 +362,8 @@ A few things to keep in mind when interpreting the results:
 
 ## Related tools
 
-- [dubai-property-price-tracker](https://github.com/yourusername/dubai-property-price-tracker) - monitor listings and get alerts on price drops
-- [bayut-api-python-examples](https://github.com/yourusername/bayut-api-python-examples) - more code examples for the Bayut API
+- [dubai-property-price-tracker](https://github.com/happyendpointhq/dubai-property-price-tracker) - monitor listings and get alerts on price drops
+- [bayut-api-python-examples](https://github.com/happyendpointhq/bayut-api-python-examples) - more code examples for the Bayut API
 
 ---
 
@@ -371,7 +371,7 @@ A few things to keep in mind when interpreting the results:
 
 This tool uses the Bayut API by Happy Endpoint.
 
-- API: https://rapidapi.com/happyendpoint/api/bayut14/
+- API: https://rapidapi.com/happyendpoint/api/uae-real-estate3/
 - Docs: https://bayutapi.dev
 - Website: https://happyendpoint.com
 - Email: happyendpointhq@gmail.com
